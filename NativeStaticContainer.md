@@ -1,0 +1,1 @@
+Several of the Wrapper classes that call the native implementation inherit from this class.  It holds a pointer to the native class and allows the child class to override the disposal method.
