@@ -1,5 +1,8 @@
-    public abstract class NativeStaticContainer : IDisposable
-    {
+####    public abstract class NativeStaticContainer : IDisposable
+-------------------
+
+This abstract class Implements holding a pointer to either a Native C++ class or block of memory that can potentially be freed() either via C/c++'s free() or has a dedicated C level wrapper that destroys the class. A lot of classes in the sheath are subclassed from this, and itself implements IDispoable.
+
 ##        public override int GetHashCode();
 GetHashCode() been overwritten to return a hash of the Native IntPtr;
 ##        public override bool Equals(object obj);
