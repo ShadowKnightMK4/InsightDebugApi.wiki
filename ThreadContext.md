@@ -1,0 +1,1 @@
+This class deals with reading/writing context information for threads.  Not strictly for debugging but it is indented for use with the other insight routines.
