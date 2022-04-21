@@ -1,0 +1,1 @@
+This struct is make from [This Structure API_VERSION in MSDN](https://docs.microsoft.com/en-us/windows/win32/api/dbghelp/ns-dbghelp-api_version).  You'll be able to use InsightHunter to get or set how the debug help routines in Windows will behave for you.
