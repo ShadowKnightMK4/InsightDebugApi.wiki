@@ -1,7 +1,7 @@
 ##     public static DebugEvent CreatePrivateStruct()
 If you're working with the WorkerThread, you won't need this. Otherwise, it allocates a native memory block large enough to contain one [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event) and returns an instance of the wrapper class already pointing to it.  When the private instance is disposed(), the native memory block is freed on the native side..
 ##     public DebugEvent(IntPtr NativePtr) : base(NativePtr)
-Creates in instance of the wrapper class pointing to the passed [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event). FreeOnCleanup (see other constructor) is set to true.
+Creates in instance of the wrapper class pointing to the passed [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event). FreeOnCleanup (see other constructor) is set to false. If you're working with the helper worker thread, FreeOnCleanup whould be false.
 ##     public DebugEvent(IntPtr NativePtr, bool FreeOnCleanup) : base(NativePtr, FreeOnCleanup)
 Creates in instance of the wrapper class pointing to the passed [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event). FreeOnCleanup indicates if free() will be called or not when the object is disposed().
 ##     public DebugEventCreateProcessInfo GetDebugEventCreateProcessInfo()
