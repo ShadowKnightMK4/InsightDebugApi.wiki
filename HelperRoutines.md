@@ -1,0 +1,1 @@
+This Sheath class imports routines that while not directly tied to Insight's purpose, are used throughout the Dll and Sheath.
