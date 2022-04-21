@@ -1,0 +1,1 @@
+This static class in the Sheath imports several routines from InsightAPI that deal with reading/ writing from virtual memory in other processes.
