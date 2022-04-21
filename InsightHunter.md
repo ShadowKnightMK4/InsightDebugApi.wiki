@@ -1,0 +1,1 @@
+This class in the Sheath allows access to the Windows Debug Help Symbol Engine. You can get one by spawning a process via InsightProcess and calling GetSymbolHandler() in the Sheath.
