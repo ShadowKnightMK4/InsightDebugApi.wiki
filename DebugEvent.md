@@ -1,0 +1,1 @@
+This Sheath Class imports various routines from the Native InsightAPI dll to deal with the DebugEvent Win32 Structure. It inherits from NativeStaticContainer.
