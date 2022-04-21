@@ -1,0 +1,1 @@
+This class wraps a startupinfoexw struct in InsightProcess that lets you configure the startupinfo class struct.
