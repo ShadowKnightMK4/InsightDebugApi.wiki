@@ -1,0 +1,1 @@
+This struct is from [the SOURCEFILE struct in msdn](https://docs.microsoft.com/en-us/windows/win32/api/dbghelp/ns-dbghelp-sourcefile)
