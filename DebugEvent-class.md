@@ -1,0 +1,32 @@
+##     public static DebugEvent CreatePrivateStruct()
+If you're working with the WorkerThread, you won't need this. Otherwise, it allocates a native memory block large enough to contain one [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event) and returns an instance of the wrapper class already pointing to it.  When the private instance is disposed(), the native memory block is freed on the native side..
+##     public DebugEvent(IntPtr NativePtr) : base(NativePtr)
+Creates in instance of the wrapper class pointing to the passed [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event). FreeOnCleanup (see other constructor) is set to true.
+##     public DebugEvent(IntPtr NativePtr, bool FreeOnCleanup) : base(NativePtr, FreeOnCleanup)
+Creates in instance of the wrapper class pointing to the passed [DEBUG_EVENT](https://docs.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-debug_event). FreeOnCleanup indicates if free() will be called or not when the object is disposed().
+##     public DebugEventCreateProcessInfo GetDebugEventCreateProcessInfo()
+If the contained event is a create process debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventCreateThreadInfo GetDebugEventCreateThreadInfo()
+If the contained event is a create thread debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventExceptionInfo GetDebugEventExceptionInfo()
+If the contained event is an exception debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventExitProcessInfo GetEventExitProcessInfo()
+If the contained event is an exit process debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventExitThreadInfo GetEventExitThreadInfo()
+If the contained event is an exit thread debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventLoadDllInfo GetDebugEventLoadDll()
+If the contained event is a load dll debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventStringInfo GetDebugEventStringInfo()
+If the contained event is an output debug string debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventRipInfo GetDebugEventRipInfo()
+If the contained event is a Rip debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch. The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     public DebugEventUnloadDllInfo GetDebugEventUnloadDllInfo()
+If the contained event is an unload dll debug event, returns in instance of a class that provides access to the event data, otherwise throws an InvalidOperationException() message with the message containing a canned response based off error_msg_bad_event_fetch.  The returned wrapper will still point to the original event but is not going to be freed when disposed. This means once the main DebugEvent wrapper class is freed, the other class will break.
+##     ~DebugEvent()
+Deconstructor for the class. Calls Dispose(false).
+##     protected override void Dispose(bool disposing)
+Protected dispose() routine that deals with DebugEvent specific needs before calling the underlying routine.
+##     private static string error_msg_bad_event_fetch;
+Template for the message that InvalidOperationException() contains should one attempt to access an event that is not contained within the data struct.
+
+In addition, the class inherits routines from both [DebugEventStaticContainer](https://github.com/ShadowKnightMK4/InsightDebugApi/wiki/DebugEventStaticContainer) and said class also inherits from [NativeStaticContainer](https://github.com/ShadowKnightMK4/InsightDebugApi/wiki/NativeStaticContainer)
