@@ -1,1 +1,0 @@
-This Sheath Class wraps several native routines in sight that deal with getting information from a SYMBOLINFOW Native struct received from Enumerating Symbols via InsightHunter.
