@@ -1,1 +1,0 @@
-This unfinished class is indented to let the user of the library be able to link everything together, so they don't need the worker thread. It is not finished.
