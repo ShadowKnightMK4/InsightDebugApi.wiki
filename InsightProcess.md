@@ -1,1 +1,0 @@
-This is the class in the .NET side of things you will be spawning processes from. Native/C++ side of this currently name it PSProcessInformation.
