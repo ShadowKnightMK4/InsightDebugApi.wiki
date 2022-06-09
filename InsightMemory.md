@@ -1,1 +1,0 @@
-This class lets you get Memory Statistics from an arbitrary process.  It known as InsightMemory in both the Sheath and the Native code (InsightAPI)
